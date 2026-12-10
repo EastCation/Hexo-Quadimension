@@ -75,6 +75,8 @@ footer:
 - 导航和页脚允许自定义链接；`caption` 为可选的第二行。`route: index` 和 `route: archive` 跟随 Hexo 的首页和归档路径；`fragment: featured` 或 `fragment: news` 可跳转到对应的首页分区。
 - 动态栏使用 Hexo 首页文章数据及分页。精选栏显示 `featured: true` 的文章；没有标记时显示最新发布的文章。分类和标签使用 Hexo 的标准生成器与列表布局。
 
+如果把主题用于产品目录，可在主题配置中设置 `archive_title: 产品目录`、`show_archive_categories: true`、`show_post_dates: false` 和 `show_post_navigation: false`。归档地址仍由 Hexo 站点的 `archive_dir` 决定。
+
 ## 文章封面和摘要
 
 ```yaml

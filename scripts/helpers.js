@@ -29,7 +29,8 @@ helper.register('quad_title', function () {
   if (this.is_tag()) return `${this.__('quadimension.tag')} · ${page.tag}`;
   if (this.is_archive()) {
     const period = [page.year, page.month, page.day].filter(Boolean).map(part => String(part).padStart(2, '0'));
-    return [this.__('quadimension.archive'), period.join('/')].filter(Boolean).join(' · ');
+    const title = this.theme.archive_title || this.__('quadimension.archive');
+    return [title, period.join('/')].filter(Boolean).join(' · ');
   }
   if (this.is_home()) return page.current > 1 ? this.__('quadimension.page_number', page.current) : '';
   return page.title || this.__('quadimension.untitled');

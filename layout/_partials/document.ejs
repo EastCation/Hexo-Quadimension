@@ -2,15 +2,16 @@
 const categories = post && page.categories ? page.categories.toArray() : [];
 const tags = post && page.tags ? page.tags.toArray() : [];
 const cover = quad_cover(page);
+const showDate = post && theme.show_post_dates !== false && page.date;
 %>
 <%- partial('_partials/inner-banner') %>
 <article class="reading-wrap inner-content">
   <%- partial('_partials/breadcrumbs', { parent: categories[categories.length - 1] }) %>
   <header class="inner-heading">
     <h1><%= quad_title() %></h1>
-    <% if (post) { %>
+    <% if (showDate || categories.length) { %>
       <div class="document-meta">
-        <% if (page.date) { %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date) %></time><% } %>
+        <% if (showDate) { %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date) %></time><% } %>
         <% for (const category of categories) { %><a href="<%= quad_url(category.path) %>"><%= category.name %></a><% } %>
       </div>
     <% } %>
@@ -22,7 +23,7 @@ const cover = quad_cover(page);
       <% for (const tag of tags) { %><li><a href="<%= quad_url(tag.path) %>"># <%= tag.name %></a></li><% } %>
     </ul>
   <% } %>
-  <% if (post && (page.prev || page.next)) { %>
+  <% if (post && theme.show_post_navigation !== false && (page.prev || page.next)) { %>
     <nav class="post-neighbors" aria-label="<%= __('quadimension.post_navigation') %>">
       <% if (page.prev) { %>
         <a class="neighbor-newer" href="<%= quad_url(page.prev.path) %>"><small>‹ <%= __('quadimension.newer_post') %></small><strong><%= page.prev.title || __('quadimension.untitled') %></strong></a>

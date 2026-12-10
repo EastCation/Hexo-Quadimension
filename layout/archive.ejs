@@ -4,6 +4,11 @@
   <header class="inner-heading">
     <h1><%= quad_title() %></h1>
   </header>
+  <% if (theme.show_archive_categories && is_archive() && !page.year && site.categories.length) { %>
+    <nav class="archive-categories" aria-label="<%= __('quadimension.category') %>">
+      <%- list_categories({ show_count: false }) %>
+    </nav>
+  <% } %>
   <% if (page.posts?.length) { %>
     <ul class="listing">
       <% for (const post of page.posts.toArray()) {
@@ -18,7 +23,7 @@
           <% } %>
           <div>
             <h2><a href="<%= quad_url(post.path) %>"><%= post.title || __('quadimension.untitled') %></a></h2>
-            <% if (post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
+            <% if (theme.show_post_dates !== false && post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
             <% if (summary) { %><p><%= summary %></p><% } %>
           </div>
         </li>

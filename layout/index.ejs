@@ -50,7 +50,7 @@ const fallback = 'quadimension/images/cover.svg';
             <li>
               <span class="news-star" aria-hidden="true">✦</span>
               <a href="<%= quad_url(post.path) %>"><%= post.title || __('quadimension.untitled') %></a>
-              <% if (post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
+              <% if (theme.show_post_dates !== false && post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
             </li>
           <% } %>
         </ul>
