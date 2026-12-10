@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="<%= (page.lang === 'default' ? 'en' : page.lang || 'en').replace(/_/g, '-') %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222222">
+  <title><%= [quad_title(), config.title].filter(Boolean).join(' | ') %></title>
+  <% if (page.description || config.description) { %>
+    <meta name="description" content="<%= page.description || config.description %>">
+  <% } %>
+  <% if (theme.favicon) { %>
+    <link rel="icon" href="<%= quad_url(theme.favicon) %>">
+  <% } %>
+  <link rel="stylesheet" href="<%= quad_url('quadimension/theme.css') %>">
+  <script src="<%= quad_url('quadimension/theme.js') %>" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content"><%= __('quadimension.skip') %></a>
+  <%- partial('_partials/header') %>
+  <main id="main-content" tabindex="-1">
+    <%- body %>
+  </main>
+  <%- partial('_partials/footer') %>
+</body>
+</html>

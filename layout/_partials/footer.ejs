@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <img src="<%= quad_url('quadimension/images/star.svg') %>" width="16" height="16" alt="">
+  <p><%= theme.footer?.text || `© ${new Date().getFullYear()} ${config.author || config.title}` %></p>
+  <% if (Array.isArray(theme.footer?.links) && theme.footer.links.length) { %>
+    <ul>
+      <% for (const link of theme.footer.links) { %>
+        <% if (link?.url && link.label) { %><li><a href="<%= quad_url(link.url) %>"><%= link.label %></a></li><% } %>
+      <% } %>
+    </ul>
+  <% } %>
+</footer>

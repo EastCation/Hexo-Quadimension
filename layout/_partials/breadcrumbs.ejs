@@ -1,0 +1,7 @@
+<nav class="breadcrumbs" aria-label="<%= __('quadimension.breadcrumb') %>">
+  <ol>
+    <li><a href="<%= quad_url(quad_home_path()) %>"><%= __('quadimension.home') %></a></li>
+    <% if (parent) { %><li><a href="<%= quad_url(parent.path) %>"><%= parent.name %></a></li><% } %>
+    <li aria-current="page"><%= quad_title() %></li>
+  </ol>
+</nav>

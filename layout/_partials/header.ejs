@@ -1,0 +1,42 @@
+<%
+// Hexo merges arrays by index; a custom menu replaces the default links.
+const menu = config.theme_config?.menu ?? theme.menu;
+const routes = { index: quad_home_path(), archive: quad_archive_path() };
+const active = { index: is_home(), archive: is_archive() };
+%>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="<%= quad_url(routes.index) %>">
+      <% if (theme.logo) { %>
+        <img class="brand-logo" src="<%= quad_url(theme.logo) %>" alt="<%= config.title %>">
+      <% } else { %>
+        <img class="brand-star" src="<%= quad_url('quadimension/images/star.svg') %>" width="30" height="30" alt="">
+        <span><%= config.title %></span>
+      <% } %>
+    </a>
+    <% if (Array.isArray(menu) && menu.length) { %>
+      <button class="menu-toggle" type="button" aria-label="<%= __('quadimension.menu') %>" aria-expanded="false" aria-controls="site-menu" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="site-menu" class="site-menu" aria-label="<%= __('quadimension.menu') %>">
+        <ul>
+          <% for (const item of menu) {
+            if (!item?.label) continue;
+            if (item.route === 'index' && item.fragment === 'featured' && (!site.posts.length || !(Math.floor(Number(theme.home.featured?.limit)) > 0))) continue;
+            const path = item.url || routes[item.route];
+            if (typeof path !== 'string' || !path) continue;
+            const current = !item.fragment && (item.url ? is_current(path, true) : active[item.route]);
+            const target = item.fragment ? `${path}#${item.fragment}` : path;
+          %>
+            <li>
+              <a href="<%= quad_url(target) %>"<% if (current) { %> aria-current="page"<% } %>>
+                <span><%= item.label %></span>
+                <% if (item.caption) { %><small><%= item.caption %></small><% } %>
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      </nav>
+    <% } %>
+  </div>
+</header>

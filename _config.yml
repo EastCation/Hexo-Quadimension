@@ -1,0 +1,39 @@
+# These settings can be overridden in the site's _config.quadimension.yml.
+logo: null
+favicon: /quadimension/images/star.svg
+
+menu:
+  - label: 首页
+    caption: Index
+    route: index
+  - label: 精选
+    caption: Featured
+    route: index
+    fragment: featured
+  - label: 动态
+    caption: News
+    route: index
+    fragment: news
+  - label: 归档
+    caption: Archive
+    route: archive
+
+home:
+  # null uses the built-in artwork; [] hides the carousel.
+  slides: null
+  interval: 6500
+  featured:
+    title: 精选
+    caption: Featured
+    limit: 3
+    more_url: null
+  news:
+    title: 动态
+    caption: News
+
+# Set to false to hide the banner on inner pages.
+inner_banner: /quadimension/images/tides.svg
+
+footer:
+  text: null
+  links: []

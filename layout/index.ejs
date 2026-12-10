@@ -1,0 +1,63 @@
+<%
+const posts = page.posts ? page.posts.toArray() : [];
+const firstPage = is_home_first_page();
+const featured = theme.home.featured;
+const news = theme.home.news;
+const limit = Math.floor(Number(featured?.limit));
+let picks = [];
+if (firstPage && limit > 0 && posts.length) {
+  const newest = site.posts.sort('-date').toArray();
+  const marked = newest.filter(post => post.featured === true);
+  picks = (marked.length ? marked : newest).slice(0, limit);
+}
+const fallback = 'quadimension/images/cover.svg';
+%>
+<h1 class="sr-only"><%= config.title %><% if (!firstPage && page.current > 1) { %> · <%= quad_title() %><% } %></h1>
+<% if (firstPage) { %><%- partial('_partials/carousel') %><% } %>
+<div class="wrap home-content">
+  <% if (picks.length) { %>
+    <section id="featured" class="home-section" aria-labelledby="featured-title">
+      <%- partial('_partials/section-heading', { id: 'featured-title', heading: featured, shape: 'heart', more: featured.more_url }) %>
+      <div class="featured-grid">
+        <% for (const post of picks) {
+          const summary = quad_excerpt(post);
+        %>
+          <article class="feature-card">
+            <a href="<%= quad_url(post.path) %>">
+              <div class="feature-image">
+                <img src="<%= quad_url(quad_cover(post) || fallback) %>" alt="" loading="lazy">
+              </div>
+              <h3><%= post.title || __('quadimension.untitled') %></h3>
+            </a>
+            <% if (summary) { %><p><%= summary %></p><% } %>
+          </article>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <section id="news" class="home-section" aria-labelledby="news-title">
+    <%- partial('_partials/section-heading', { id: 'news-title', heading: news, shape: 'pulse', more: quad_archive_path() }) %>
+    <% if (posts.length) { %>
+      <div class="news-grid<%= firstPage ? ' news-with-cover' : '' %>">
+        <% if (firstPage) { %>
+          <a class="news-cover" href="<%= quad_url(posts[0].path) %>" aria-label="<%= posts[0].title || __('quadimension.untitled') %>">
+            <img src="<%= quad_url(quad_cover(posts[0]) || fallback) %>" alt="" loading="lazy">
+          </a>
+        <% } %>
+        <ul class="news-list">
+          <% for (const post of posts) { %>
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="<%= quad_url(post.path) %>"><%= post.title || __('quadimension.untitled') %></a>
+              <% if (post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    <% } else { %>
+      <p class="empty-state"><%= __('quadimension.empty') %></p>
+    <% } %>
+    <%- partial('_partials/pagination') %>
+  </section>
+</div>

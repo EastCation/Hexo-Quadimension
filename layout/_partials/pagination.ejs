@@ -1,0 +1,9 @@
+<% if (page.total > 1) { %>
+  <nav class="pagination" aria-label="<%= __('quadimension.pagination') %>">
+    <%- paginator({
+      format: `${(is_home() && config.index_generator?.pagination_dir) || config.pagination_dir || 'page'}/%d/`,
+      prev_text: __('quadimension.previous_page'),
+      next_text: __('quadimension.next_page')
+    }) %>
+  </nav>
+<% } %>

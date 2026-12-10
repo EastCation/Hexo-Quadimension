@@ -1,0 +1,23 @@
+quadimension:
+  home: 首页
+  archive: 归档
+  category: 分类
+  tag: 标签
+  untitled: 无标题
+  page_number: 第 %s 页
+  empty: 暂无文章。
+  skip: 跳到正文
+  menu: 网站导航
+  breadcrumb: 当前位置
+  carousel: 首页轮播
+  previous_slide: 上一张
+  next_slide: 下一张
+  show_slide: 查看第 %s 张
+  pause_slides: 暂停轮播
+  play_slides: 播放轮播
+  pagination: 分页
+  previous_page: 上一页
+  next_page: 下一页
+  post_navigation: 相邻文章
+  newer_post: 较新文章
+  older_post: 较早文章

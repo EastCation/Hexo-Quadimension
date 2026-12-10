@@ -1,0 +1,23 @@
+quadimension:
+  home: Home
+  archive: Archive
+  category: Category
+  tag: Tag
+  untitled: Untitled
+  page_number: Page %s
+  empty: No posts yet.
+  skip: Skip to content
+  menu: Navigation
+  breadcrumb: Breadcrumbs
+  carousel: Homepage banners
+  previous_slide: Previous slide
+  next_slide: Next slide
+  show_slide: Show slide %s
+  pause_slides: Pause slideshow
+  play_slides: Play slideshow
+  pagination: Pagination
+  previous_page: Previous
+  next_page: Next
+  post_navigation: More posts
+  newer_post: Newer post
+  older_post: Older post

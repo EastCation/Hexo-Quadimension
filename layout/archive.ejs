@@ -1,0 +1,31 @@
+<%- partial('_partials/inner-banner') %>
+<div class="reading-wrap inner-content">
+  <%- partial('_partials/breadcrumbs', { parent: null }) %>
+  <header class="inner-heading">
+    <h1><%= quad_title() %></h1>
+  </header>
+  <% if (page.posts?.length) { %>
+    <ul class="listing">
+      <% for (const post of page.posts.toArray()) {
+        const cover = quad_cover(post);
+        const summary = quad_excerpt(post);
+      %>
+        <li class="listing-row<%= cover ? ' listing-with-cover' : '' %>">
+          <% if (cover) { %>
+            <a class="listing-cover" href="<%= quad_url(post.path) %>" aria-label="<%= post.title || __('quadimension.untitled') %>">
+              <img src="<%= quad_url(cover) %>" alt="" loading="lazy">
+            </a>
+          <% } %>
+          <div>
+            <h2><a href="<%= quad_url(post.path) %>"><%= post.title || __('quadimension.untitled') %></a></h2>
+            <% if (post.date) { %><time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time><% } %>
+            <% if (summary) { %><p><%= summary %></p><% } %>
+          </div>
+        </li>
+      <% } %>
+    </ul>
+  <% } else { %>
+    <p class="empty-state"><%= __('quadimension.empty') %></p>
+  <% } %>
+  <%- partial('_partials/pagination') %>
+</div>

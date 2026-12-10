@@ -1,0 +1,50 @@
+<%
+const builtIn = theme.home.slides == null;
+const slides = builtIn ? [
+  { image: 'quadimension/images/orbits.svg', label: '01 / ORBITAL', title: config.title, subtitle: config.subtitle || config.description },
+  { image: 'quadimension/images/tides.svg', label: '02 / SIGNAL', title: theme.home.news.title, subtitle: theme.home.news.caption, url: `${quad_home_path()}#news` }
+] : (Array.isArray(theme.home.slides) ? theme.home.slides.filter(slide => slide?.image) : []);
+const hasCaption = slides.some(slide => slide.title || slide.subtitle || slide.label);
+const delay = Number(theme.home.interval);
+const interval = Number.isFinite(delay) && delay > 0 ? delay : 0;
+%>
+<% if (slides.length) { %>
+  <section class="carousel<%= hasCaption ? ' carousel-captioned' : '' %><%= builtIn ? ' carousel-default' : '' %>" aria-label="<%= __('quadimension.carousel') %>" data-interval="<%= interval %>">
+    <% for (const [index, slide] of slides.entries()) {
+      const tag = slide.url ? 'a' : 'div';
+    %>
+      <div class="carousel-slide"<% if (index) { %> hidden<% } %>>
+        <<%= tag %> class="slide-frame"<% if (slide.url) { %> href="<%= quad_url(slide.url) %>"<% } %>>
+          <img src="<%= quad_url(slide.image) %>" alt="<%= slide.alt || (slide.url && !slide.title && !slide.subtitle && !slide.label ? __('quadimension.show_slide', index + 1) : '') %>"<% if (index === 0) { %> fetchpriority="high"<% } else { %> loading="lazy"<% } %>>
+          <% if (slide.title || slide.subtitle || slide.label) { %>
+            <div class="slide-overlay">
+              <div class="slide-copy wrap">
+                <% if (slide.label) { %><p class="slide-label"><span aria-hidden="true">✦</span> <%= slide.label %></p><% } %>
+                <% if (slide.title) { %><p class="slide-title"><%= slide.title %></p><% } %>
+                <% if (slide.subtitle) { %><p class="slide-subtitle"><%= slide.subtitle %></p><% } %>
+              </div>
+            </div>
+          <% } %>
+        </<%= tag %>>
+      </div>
+    <% } %>
+    <% if (slides.length > 1) { %>
+      <div class="carousel-controls" hidden>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="<%= __('quadimension.previous_slide') %>">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="<%= __('quadimension.next_slide') %>">›</button>
+        <div class="carousel-dots">
+          <% for (let index = 0; index < slides.length; index++) { %>
+            <button type="button" aria-label="<%= __('quadimension.show_slide', index + 1) %>"<% if (index === 0) { %> aria-current="true"<% } %>></button>
+          <% } %>
+        </div>
+        <% if (interval > 0) { %>
+          <button class="carousel-toggle" type="button" aria-label="<%= __('quadimension.pause_slides') %>" data-pause="<%= __('quadimension.pause_slides') %>" data-play="<%= __('quadimension.play_slides') %>">
+            <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </button>
+        <% } %>
+        <span class="sr-only carousel-status" aria-live="polite"></span>
+      </div>
+    <% } %>
+  </section>
+<% } %>
